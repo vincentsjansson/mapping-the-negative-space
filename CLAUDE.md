@@ -21,7 +21,7 @@ ANNAT repo. De två projekten är medvetet separerade.
 4. `docs/negative_space_open_problems_v1_0.md` — öppna kritikpunkter, egen severity-tier
 
 Beslutslogg-formatet (D-002, D-003, …) fortsätter i `beslutslogg.md` (Steg 0 klart:
-D-001–D-009 incheckade). Nästa beslut ska numreras **D-010**. Skriv aldrig över ett
+D-001–D-009 incheckade). **Iteration 2 är avslutad 2026-11-11; sista beslut är D-028.** Skriv aldrig över ett
 existerande D-beslut — lägg till ett nytt som ändrar/kompletterar det, i samma
 append-only-stil som redan används.
 

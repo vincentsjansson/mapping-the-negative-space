@@ -20,8 +20,8 @@ ANNAT repo. De två projekten är medvetet separerade.
    (INTE dess siffror/kod)
 4. `negative_space_open_problems_v1_0.md` — öppna kritikpunkter, egen severity-tier
 
-Beslutslogg-formatet (D-002, D-003, …) fortsätter i `rag_kohort_tillagg_v4.md`. Nästa
-beslut ska numreras **D-010**. Skriv aldrig över ett existerande D-beslut — lägg till ett
+Beslutslogg-formatet (D-002, D-003, …) fortsätter i `../beslutslogg.md`.
+**Iteration 2 är avslutad 2026-11-11; sista beslut är D-028.** Skriv aldrig över ett existerande D-beslut — lägg till ett
 nytt som ändrar/kompletterar det, i samma append-only-stil som redan används.
 
 ## HÅRD REGEL: ingen kontakt med Embracing-repot

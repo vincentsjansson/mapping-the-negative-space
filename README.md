@@ -34,7 +34,9 @@ slumpmässigt regionval?
   [−0,387, −0,029], p = 0,024** — den geometriskt valda kohorten gav *färre* överlevande
   luckor än slumpkontrollen (D-025/D-026). Sonden var en pilot (n = 40 regioner) på en korpus;
   p-värdet redovisas för fullständighet men var på förhand låst som icke-inferentiellt.
-- **Avslutande test, bryggor mellan täta kluster (D-027/D-028, ingår inte i rapporten):**
+  Efterkontroll (utforskande, december 2026): tre glesa regioner är bara försättstext. Utan dem
+  är d̂ = −0,152 och intervallet täcker noll. Slutsatsen är "inte bättre än slump", inte "sämre".
+- **Avslutande test, bryggor mellan täta kluster (D-027/D-028, rapportens 3.9):**
   0 av 8 överlevde med ursprungsprompten. Med fyra promptvarianter på samma 8 par blev det
   0/8, 1/8, 0/8 och 3/8, bäst med ett explicit anti-exempel (prompt C). Låg n, så
   det är ingen bekräftelse.
@@ -98,7 +100,7 @@ CLAUDE.md                                # agent-instruktioner + hårda regler (
 README.md                                # detta dokument
 beslutslogg.md                           # append-only D-serie, D-001–D-028 (sanningskälla)
 config.py                                # Lager 1 (låst) + Lager 2 (per-korpus-kalibrering)
-Mapping_the_Negative_Space_PoC_Report.md # slutrapport (PoC), täcker D-001–D-026
+Mapping_the_Negative_Space_PoC_Report.md # slutrapport (PoC), täcker D-001–D-028
 docs/                                    # prereg v3, tillägg v4, lärdomar, open problems
 processing/                              # corpus_loader (extraktion/chunkning), embedder
 analysis/                                # gap_detection, gap_methods, leave_one_out,

@@ -1358,3 +1358,27 @@ gäller som slutstatus.*
   d̂ = −0,208, 95 % KI [−0,387, −0,029], p = 0,024 (D-025/D-026, enligt rapportens abstract).
 - **Iteration 2 är avslutad.** Inga fler D-beslut fattas i denna logg.
 - **Fortsättning:** iteration 3, *Bridging the Void*, i eget repo med egen beslutslogg.
+
+---
+
+## Efterkontroll 2026-12-22 (inget D-beslut)
+
+*Append-only. Gjord av Claude på Vincents uppdrag, efter att alla utfall var kända. Utforskande:
+får inte citeras som bekräftelse och ändrar inget beslut eller låst tal. Inga nya LLM-anrop.*
+
+- **Omräkning ur rådata:** sonden (d̂ = −0,208, KI, 190/240 och 115/240), Arm 1b, Arm 2, D-027,
+  D-028 och AUC-värdena i D-022–D-024 stämmer med loggen och rapporten.
+- **Nivå 1-domaren vid `top_k=30`** (omvalideringen efter D-023:s justering, som inte var loggad):
+  balanserad träffsäkerhet **0,900** (sensitivitet 26/30, specificitet 28/30), konfidensviktad
+  AUC 0,984. Gaten ≥ 0,85 klaras. De fyra felklassade "täckta" fallen är desamma som vid
+  `top_k=10`, så förklaringen "retrieval-djup" får inget stöd. 0,933 gäller `top_k=10`, inte den
+  inställning sonden kördes med.
+- **Tre glesa regioner utan sakinnehåll:** 2 och 1961 (copyright/licens) och 2902 (deltagarlista och
+  jävsdeklarationer). Alla tre Haiku-svar per region säger att utdragen saknar sakinnehåll; ingen
+  slumpregion har det mönstret. Utan dem: d̂ = −0,152, 95 % KI [−0,327, 0,023].
+- **Var skillnaden uppstår:** `not_covered` 80 % (gles) mot 78 % (slump); `non-trivial` 49 % mot
+  73 %. Skillnaden ligger i trivialitetsdomaren, inte i täckningsdomaren.
+- **Tolkning:** "gleshet var inte bättre än slump" står kvar. "Sämre än slump" vilar delvis på
+  försättstext som Nivå 0 släppte igenom.
+- **Ändrat:** rapporten (abstract, 3.5, nya 3.8–3.9, 4.1, 4.4, 4.6, Appendix A), README och raden om
+  nästa D-nummer i de två `CLAUDE.md`.

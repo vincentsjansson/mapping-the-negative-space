@@ -8,7 +8,7 @@
 
 **Year:** 2026
 
-*Iteration 2 of a longer research programme. The predecessor iteration ("Embracing the Novelty of Noise") is a separate project in a separate repository; by a hard methodological rule (`CLAUDE.md`), no decision, threshold, statistic, or corpus-specific calibration from that iteration is reused here. Every number in this report is traceable to a decision-log entry (D-001–D-026) or a result file in this repository's own `.cache/`.*
+*Iteration 2 of a longer research programme. The predecessor iteration ("Embracing the Novelty of Noise") is a separate project in a separate repository; by a hard methodological rule (`CLAUDE.md`), no decision, threshold, statistic, or corpus-specific calibration from that iteration is reused here. Every number in this report is traceable to a decision-log entry (D-001–D-028) or a result file in the project's `.cache/` (kept locally, not in this repository). Sections 3.8 and 3.9 were added in December 2026, after the report was first completed.*
 
 ---
 
@@ -18,15 +18,15 @@ Organisations increasingly rely on retrieval-augmented systems over their own do
 
 The study evaluates a four-level screening pipeline (geometric region selection, broad-corpus coverage search, graded triviality judgement, and leave-one-out external verification) across three structurally dissimilar, openly-licensed corpora — clinical/WHO (C1), telecom/RFC (C2), and education/UNESCO (C3) — and, for the paid effect-size probe, on C1 only. Each design decision was pre-registered and locked in an append-only decision log before the corresponding result was observed; corrections, contaminations, and confounds are logged with both before- and after-states and their temporal order.
 
-The headline results are predominantly negative and are reported as such. No gap-detection method, embedding space, or neighbourhood-size formula generalised reliably across the three corpora (D-004, D-013, D-015, D-018); whitening improved detection in only 8 of 12 pre-registered comparisons, below the locked 10/12 bar (D-014); temperature had a negligible effect on the answer-to-source distance across all three corpora (D-017); and both bi-encoder (style-matched AUC 0.388) and cross-encoder (AUC 0.579) operationalisations of "already covered" failed their separation gate, forcing Level 1 to become an LLM coverage judge (D-021–D-024). The C1 effect-size probe returned a difference in per-region authenticity of **d̂ = −0.208, 95% CI [−0.387, −0.029], p = 0.024** (D-025/D-026 probe file) — the sparse (geometrically-selected) cohort produced *fewer* surviving non-trivial gap statements than the random control, a directionally negative result on the best-detecting corpus. The follow-up association test (D-026) found both the detection step and the generation step independently weak and did not fit cleanly into any of its three pre-registered interpretive branches.
+The headline results are predominantly negative and are reported as such. No gap-detection method, embedding space, or neighbourhood-size formula generalised reliably across the three corpora (D-004, D-013, D-015, D-018); whitening improved detection in only 8 of 12 pre-registered comparisons, below the locked 10/12 bar (D-014); temperature had a negligible effect on the answer-to-source distance across all three corpora (D-017); and both bi-encoder (style-matched AUC 0.388) and cross-encoder (AUC 0.579) operationalisations of "already covered" failed their separation gate, forcing Level 1 to become an LLM coverage judge (D-021–D-024). The C1 effect-size probe returned a difference in per-region authenticity of **d̂ = −0.208, 95% CI [−0.387, −0.029], p = 0.024** (D-025/D-026 probe file) — the sparse (geometrically-selected) cohort produced *fewer* surviving non-trivial gap statements than the random control, a directionally negative result on the best-detecting corpus. A later exploratory check (Section 3.8) shows that part of the difference comes from three sparse regions containing only front matter; without them d̂ = −0.152 and the interval includes zero. The follow-up association test (D-026) found both the detection step and the generation step independently weak and did not fit cleanly into any of its three pre-registered interpretive branches.
 
-Set against these negative and inconclusive findings, the validated contributions are narrow and methodological: a distance-concentration characterisation that keeps the percentile signal interpretable on C1 (CV 0.180); a leave-one-corpus-out overfitting control that correctly caught a method (`persistent_homology`) which won on two corpora and collapsed on the third; the exposure and correction of four distinct confounds (a whitening leak, a pairwise-vs-max threshold mismatch, a generation-style artefact, and a cross-lingual mismatch); and an LLM coverage judge that passes its anchor gate at balanced accuracy 0.933. We argue that the negative findings themselves are the primary methodological contribution of this proof-of-concept: they demonstrate, with a pre-registered and self-auditing apparatus, that *geometric sparsity is at best a weak proxy for meaningful coverage gaps* in this pipeline, and that the discipline of logging each confound with its temporal order is what makes that conclusion trustworthy rather than merely disappointing.
+Set against these negative and inconclusive findings, the validated contributions are narrow and methodological: a distance-concentration characterisation that keeps the percentile signal interpretable on C1 (CV 0.180); a leave-one-corpus-out overfitting control that correctly caught a method (`persistent_homology`) which won on two corpora and collapsed on the third; the exposure and correction of four distinct confounds (a whitening leak, a pairwise-vs-max threshold mismatch, a generation-style artefact, and a cross-lingual mismatch); and an LLM coverage judge that passes its anchor gate (balanced accuracy 0.933 at retrieval depth 10, 0.900 at the depth of 30 used in the probe). We argue that the negative findings themselves are the primary methodological contribution of this proof-of-concept: they demonstrate, with a pre-registered and self-auditing apparatus, that *geometric sparsity is at best a weak proxy for meaningful coverage gaps* in this pipeline, and that the discipline of logging each confound with its temporal order is what makes that conclusion trustworthy rather than merely disappointing.
 
 ---
 
 ## Preface
 
-This is an independent proof-of-concept study, carried out under a pre-registration discipline modelled on a clinical-trial protocol rather than on exploratory data analysis. Every hypothesis-relevant decision was written into an append-only decision log (`beslutslogg.md`, entries D-001 through D-026) and locked *before* the corresponding result was observed and interpreted. Decisions were never overwritten; where a later decision revised an earlier one, it was appended as a new entry that cites the old, and the superseded text was left in place so that the reasoning trace is preserved in full.
+This is an independent proof-of-concept study, carried out under a pre-registration discipline modelled on a clinical-trial protocol rather than on exploratory data analysis. Every hypothesis-relevant decision was written into an append-only decision log (`beslutslogg.md`, entries D-001 through D-028) and locked *before* the corresponding result was observed and interpreted. Decisions were never overwritten; where a later decision revised an earlier one, it was appended as a new entry that cites the old, and the superseded text was left in place so that the reasoning trace is preserved in full.
 
 No hypothesis-relevant parameter was tuned after its outcome was seen. Where a value was chosen after a result was observed — most notably the worst-case configuration selection in D-015 — this is flagged explicitly in the text as a motivated, openly-declared post-hoc choice rather than presented as a clean pre-registered selection, and the genuine out-of-sample test is deferred to the next new corpus. Where an error or confound was discovered, it is reported with both its before-state and its after-state, and with an honest statement of whether it was caught *before* interpretation (e.g. the whitening leak of D-013, caught by the author's own question before the contaminated numbers were treated as fact) or *during* it (e.g. the cross-lingual confound of D-024, discovered while constructing anchors for a later step). Contaminated numbers are retained, struck through in the log and clearly marked "do not cite as fact," rather than deleted.
 
@@ -56,6 +56,8 @@ The reader should therefore expect a report in which negative and inconclusive r
    3.5 Level 1 rebuild
    3.6 The C1 effect-size probe
    3.7 D-026 association test — Arms 1a, 1b, 2
+   3.8 Post-report check of the probe
+   3.9 Bridges between dense clusters
 4. Discussion and Conclusions
    4.1 Interpretation through the organising principle
    4.2 The Red Thread: fabrication as a structural threat
@@ -65,7 +67,7 @@ The reader should therefore expect a report in which negative and inconclusive r
    4.6 Future work
 5. References
 6. Appendices
-   A. Decision-log extract (D-001–D-026)
+   A. Decision-log extract (D-001–D-028)
    B. Prompts (verbatim)
    C. Full result tables
 
@@ -306,7 +308,7 @@ The LLM coverage judge (D-023) validation, English style-matched anchors (30 fal
 | Specificity (true gaps correct) | 1.000 (30/30) |
 | parse_error | 0/60 |
 
-The gate (≥ 0.85) is passed with margin. The four misclassified "covered" cases were all the same pattern — the specific chunk naming the phrase was absent from the top-10 cosine candidates, a retrieval-depth issue, not a reasoning error — which is why top_k was pre-registered up to 30 before any re-validation. The Level-2 dry-run (D-019 sub-step A) classified its 30 held-out cases correctly (24 trivial + 6 non-trivial; `d019_step_a_dryrun.json`).
+The gate (≥ 0.85) is passed with margin. The four misclassified "covered" cases were all the same pattern — the specific chunk naming the phrase was absent from the top-10 cosine candidates, which was read at the time as a retrieval-depth issue, not a reasoning error, and is why top_k was pre-registered up to 30 before any re-validation. The re-validation at top_k = 30 (`d023_judge_validation_topk30.json`), the setting used in the probe, does not support that reading: the same four cases were still misclassified, and two true gaps were now labelled covered. Sensitivity is 0.867 (26/30), specificity 0.933 (28/30), balanced accuracy **0.900** and confidence-weighted AUC 0.984. The gate is still passed. The Level-2 dry-run (D-019 sub-step A) classified its 30 held-out cases correctly (24 trivial + 6 non-trivial; `d019_step_a_dryrun.json`).
 
 ### 3.6 The C1 effect-size probe — D-025 / D-026
 
@@ -332,6 +334,27 @@ The probe was run on C1 only, 20 sparse + 20 random regions (all 40 present in t
 
 The outcome does not fit cleanly into any of the three pre-registered interpretive branches (Arm 1 falls / Arm 1 holds but Arm 2 falls / both hold). The coherent practical finding, though not a pre-defined branch, is that **both the detection step (Arm 1) and the generation step (Arm 2) are weak**, independently of one another.
 
+### 3.8 Post-report check of the probe (exploratory, December 2026)
+
+*Done after the outcome was known. It may not be cited as confirmation and does not replace the pre-registered result in Section 3.6.*
+
+All figures in Section 3.6 were recomputed from `d019_probe_v2_result.json` and match. Two things were not visible in the original report.
+
+**Three sparse regions contain no subject matter.** For regions 2 and 1961 (copyright and licensing text) and 2902 (committee membership and conflict-of-interest declarations), all three Haiku outputs state that the excerpts contain no substantive content. No random region has this pattern. Together the three regions contribute 1 surviving statement of 18.
+
+| Regions | Sparse mean | Random mean | d̂ | 95% CI |
+|---|---|---|---|---|
+| All 40 (pre-registered) | 0.375 | 0.583 | **−0.208** | [−0.387, −0.029] |
+| Without the three regions (exploratory) | 0.431 | 0.583 | −0.152 | [−0.327, 0.023] |
+
+**The difference arises at the triviality judge, not at the coverage judge.** Level 1 labelled 80% of sparse and 78% of random statements as not covered. Level 2 labelled 49% of sparse and 73% of random statements as non-trivial. The sparse regions did not yield fewer absent topics; they yielded more trivial statements.
+
+The conclusion that sparsity did not beat chance is unchanged. The stronger reading, that sparse regions are *worse* seeds than random ones, depends in part on front matter that Level 0 let through. In Arm 1a the text classifier flagged only one of these three regions (region 2), so three of the top 20 were non-content rather than one, or two after the manual correction. The corpus baseline has not been corrected in the same way, so no new enrichment ratio is given.
+
+### 3.9 Bridges between dense clusters — D-027 / D-028
+
+After the report was written, two small tests inverted Level 0 and asked for connections between the *densest* clusters on C1, with the two judges unchanged. D-027 generated one claim for each of 8 cluster pairs: 0 of 8 survived, all judged trivial as mechanical merges. D-028 repeated the same 8 pairs with four prompt variants: the original prompt 0/8, practical conflict 1/8, "what breaks" 0/8, and conflict with an explicit counter-example 3/8. With n = 8 per variant and temperature 0.7 this is a lead, not a result.
+
 ---
 
 ## 4. Discussion and Conclusions
@@ -342,7 +365,7 @@ Read through the §1.2 principle — *is the hole a gap?* (detection) versus *ca
 
 On the detection side, nothing generalised. The k-formula did not (§3.1); no detection method won across all three corpora (§3.2); whitening helped on only 8 of 12 targets, and its apparent driver (anisotropy) is statistically inseparable from corpus size (§3.3). The one place detection looked usable — `void_stat` at section scale — is exactly where the D-015 correction note narrows the reliability claim: `void_stat` is reasonable for section-scale gaps (rank/N ≈ 0.14–0.20 across corpora) but unreliable for document-scale ones (up to 0.877 on C3). And Arm 1b, the cleanest pure-geometry facit test of all, could only muster a weak, non-significant direction (p = 0.182, n = 38) toward known content-bearing sections being more gap-like than chance.
 
-The most direct evidence bears on RQ1. The probe's **d̂ = −0.208, 95% CI [−0.387, −0.029]** means that on the best-detecting corpus, the geometrically-selected cohort produced *fewer* surviving non-trivial gap statements than a random-region control. The plain reading is that the geometry is not merely uninformative but, if anything, anti-informative for authenticity as this pipeline measures it — importance and geometric isolation appear uncorrelated, and to the extent they relate at all, sparse regions were slightly *worse* seeds than random ones. One must be careful here: "authenticity" is survival through two LLM judges, not a Level-3 human verdict, and the probe is a single corpus at a single scale (§1.3). But within those bounds the direction is unambiguous and negative.
+The most direct evidence bears on RQ1. The probe's **d̂ = −0.208, 95% CI [−0.387, −0.029]** means that on the best-detecting corpus, the geometrically-selected cohort produced *fewer* surviving non-trivial gap statements than a random-region control. The plain reading is that the geometry is not merely uninformative but, if anything, anti-informative for authenticity as this pipeline measures it — importance and geometric isolation appear uncorrelated, and to the extent they relate at all, sparse regions were slightly *worse* seeds than random ones. One must be careful here: "authenticity" is survival through two LLM judges, not a Level-3 human verdict, and the probe is a single corpus at a single scale (§1.3). Within those bounds the direction is negative, but part of it comes from three front-matter regions (Section 3.8), so the supported claim is "not better than chance", not "worse than chance".
 
 Arm 2 speaks to RQ4 and closes the diagnostic loop. Even when the generator was *aimed* at a known removed location, it recovered the specific scope in only 1 of 5 cases, and that one hit was an artefact of TOC leakage. Centroid similarity did not track scope recovery (the highest-similarity section, "Methods" at 0.608, was not recovered). So the composite negative of the probe is not rescued by either pre-registered failure mode in its pure form: detection is weak *and* aimed generation is weak. The premise that a corpus's blind spots sit at its embedding voids is, on this evidence, not supported.
 
@@ -364,7 +387,7 @@ The whitening leak (§2.5, Confound 1) produced an encouraging C2 result (0.0583
 
 **What was not shown.** That the method works — no positive detection result generalised. That it fails universally either — the evidence is single-corpus for the probe and single-scale for much of the detection work, so a stronger claim than "weak proxy, negative on C1" is not supported. Nothing here bears on Level 3: no surviving statement was human-verified, so no confirmed gap was ever produced, only candidates.
 
-**RQ1 (better than chance?)** — No; directionally worse on C1 (d̂ = −0.208, CI excludes 0). **RQ2 (does anything generalise?)** — No; the choice of method/embedding/k is irreducibly corpus- and scale-dependent (§3.1–3.3). **RQ3 (can "already covered" be operationalised?)** — Not by embedding similarity; only an LLM coverage judge passed the gate (balanced accuracy 0.933), which narrows the "geometry finds gaps" thesis to "geometry proposes regions, LLMs judge." **RQ4 (can the hole be filled?)** — Only weakly: 1/5 scope recovery under maximally favourable aiming, the one hit trivially explained.
+**RQ1 (better than chance?)** — No; directionally worse on C1 (d̂ = −0.208), although the interval includes zero once three front-matter regions are left out (Section 3.8). **RQ2 (does anything generalise?)** — No; the choice of method/embedding/k is irreducibly corpus- and scale-dependent (§3.1–3.3). **RQ3 (can "already covered" be operationalised?)** — Not by embedding similarity; only an LLM coverage judge passed the gate (balanced accuracy 0.900 at the depth used in the probe), which narrows the "geometry finds gaps" thesis to "geometry proposes regions, LLMs judge." **RQ4 (can the hole be filled?)** — Only weakly: 1/5 scope recovery under maximally favourable aiming, the one hit trivially explained.
 
 ### 4.5 Threats to validity and limitations
 
@@ -380,7 +403,7 @@ Ordered from highest evidential priority to most speculative.
 
 *Medium priority — inter-rater control on the LLM judges.* H1 in the open-problems document remains open: both Level 1 and Level 2 are LLMs judging LLM output. A cheap second-judge inter-rater check on the existing Level-2 outputs would test whether the judges are stable or merely confident.
 
-*Speculative — concept bridges / literature-based discovery.* The most ambitious direction — treating a gap not as an empty region but as an *unbuilt bridge* between two well-covered regions, and generating the connecting concept in the manner of Swanson's literature-based discovery — is a **conceptual, not validated** proposal. It is best pursued as a separate new project with its own pre-registration, not as a continuation of this pipeline, because it changes the object of study from a void to a missing edge. Bisociation (Koestler, 1964) supplies the theory for why such intersections should be fertile; this study validated the *theory's plausibility* only in the weak sense that the local-gap gap-type is well-defined, and demonstrated *none of its mechanism* — the intersection-as-gap idea was not operationally tested and must not be described as validated.
+*Speculative — concept bridges / literature-based discovery.* The most ambitious direction — treating a gap not as an empty region but as an *unbuilt bridge* between two well-covered regions, and generating the connecting concept in the manner of Swanson's literature-based discovery — is a **conceptual, not validated** proposal. It is best pursued as a separate new project with its own pre-registration, not as a continuation of this pipeline, because it changes the object of study from a void to a missing edge. Bisociation (Koestler, 1964) supplies the theory for why such intersections should be fertile; this study validated the *theory's plausibility* only in the weak sense that the local-gap gap-type is well-defined, and demonstrated *none of its mechanism* — the intersection-as-gap idea must not be described as validated. A first small test was made after this section was written (Section 3.9).
 
 ---
 
@@ -412,7 +435,7 @@ Swanson, D. R. (1986). Undiscovered public knowledge. *The Library Quarterly, 56
 
 ## 6. Appendices
 
-### Appendix A — Decision-log extract (D-001–D-026)
+### Appendix A — Decision-log extract (D-001–D-028)
 
 One line per decision; full text in `beslutslogg.md`.
 
@@ -444,6 +467,8 @@ One line per decision; full text in `beslutslogg.md`.
 | D-024 | Cross-lingual confound: switch to English, re-examine | GENOMFÖRD; style-matched AUC 0.388 — bi/cross-encoder excluded |
 | D-025 | Parallelise probe run (no design change) | FÖRSLAG; completeness gate 40 regions |
 | D-026 | Association test: detection (geometry) vs filling (aiming) | GENOMFÖRD; inconclusive vs 3 branches — both steps weak |
+| D-027 | Bisociation test between dense clusters | GENOMFÖRD; 0/8 survived |
+| D-028 | Four prompt variants on the same 8 pairs | GENOMFÖRD; 0/8, 1/8, 0/8, 3/8 |
 
 ### Appendix B — Prompts (verbatim)
 

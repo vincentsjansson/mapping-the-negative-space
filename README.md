@@ -32,7 +32,12 @@ slumpmässigt regionval?
   AUC 0,388); Nivå 1 fick bli en LLM-domare (D-021–D-024).
 - **Effektstorlekssonden på den bäst-detekterande korpusen: d̂ = −0,208, 95 % CI
   [−0,387, −0,029], p = 0,024** — den geometriskt valda kohorten gav *färre* överlevande
-  luckor än slumpkontrollen (D-025/D-026).
+  luckor än slumpkontrollen (D-025/D-026). Sonden var en pilot (n = 40 regioner) på en korpus;
+  p-värdet redovisas för fullständighet men var på förhand låst som icke-inferentiellt.
+- **Avslutande test, bryggor mellan täta kluster (D-027/D-028, ingår inte i rapporten):**
+  0 av 8 överlevde med ursprungsprompten. Med fyra promptvarianter på samma 8 par blev det
+  0/8, 1/8, 0/8 och 3/8, bäst med ett explicit anti-exempel (prompt C). Låg n, så
+  det är ingen bekräftelse.
 
 De negativa fynden är projektets primära metodbidrag: de visar, med en pre-registrerad och
 självgranskande apparat, att **geometrisk gleshet i bästa fall är en svag proxy för
@@ -70,7 +75,7 @@ N-spannet är en avsiktlig fördel för att testa k-formlernas skalning.
 ## Metodologisk disciplin
 
 Projektet är pre-registrerat som ett kliniskt studieprotokoll: varje hypotesrelevant beslut
-låstes i en append-only-logg (`beslutslogg.md`, D-001–D-026) *innan* dess utfall sågs.
+låstes i en append-only-logg (`beslutslogg.md`, D-001–D-028) *innan* dess utfall sågs.
 Inget hypotesrelevant tal justerades i efterhand. Fyra confounder identifierades och
 korrigerades, var och en loggad med före/efter-tillstånd och temporal ordning:
 
@@ -91,20 +96,22 @@ motsvarande tidiga, lovande talen inte står som fynd.
 ```
 CLAUDE.md                                # agent-instruktioner + hårda regler (D-009 grön tooling)
 README.md                                # detta dokument
-beslutslogg.md                           # append-only D-serie, D-001–D-026 (sanningskälla)
+beslutslogg.md                           # append-only D-serie, D-001–D-028 (sanningskälla)
 config.py                                # Lager 1 (låst) + Lager 2 (per-korpus-kalibrering)
-Mapping_the_Negative_Space_PoC_Report.md # slutrapport (PoC)
+Mapping_the_Negative_Space_PoC_Report.md # slutrapport (PoC), täcker D-001–D-026
 docs/                                    # prereg v3, tillägg v4, lärdomar, open problems
 processing/                              # corpus_loader (extraktion/chunkning), embedder
 analysis/                                # gap_detection, gap_methods, leave_one_out,
                                          #   gap_verification (Nivå 1), domain_adapter (Nivå 2),
-                                         #   rag_runner (sond), d026_arms, distance_concentration …
-corpora/                                 # C1–C3 källfiler, extraherad text, manifest
-.cache/                                  # embeddings (.npy) + alla resultatfiler (.json)
+                                         #   rag_runner (sond), d026_arms, d027_bisociation
+                                         #   (D-027/D-028), distance_concentration …
+corpora/                                 # manifest och bygglogg för C1–C3 (källfilerna ligger
+                                         #   lokalt, inte i repot)
+.cache/                                  # embeddings + resultatfiler (lokalt, inte i repot)
 ```
 
 **Sanningskälla:** `beslutslogg.md` har företräde framför all annan dokumentation vid
-konflikt. Nästa lediga beslutsnummer: **D-027**.
+konflikt. Iteration 2 är avslutad (2026-11-11) och loggen stängd; sista beslut är **D-028**.
 
 ## Reproducerbarhet
 
